@@ -47,6 +47,8 @@
 
         <x-home.path-section />
 
+        <x-home.pricing-section />
+
         <x-home.contact-us-section />
     </main>
     <x-footer />
