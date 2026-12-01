@@ -2,12 +2,15 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
 
 @php
+    $isAdmin = auth()->user()?->isAdmin() ?? false;
     $sidebarContactCount = 0;
 
-    try {
-        $sidebarContactCount = \App\Models\contact::count();
-    } catch (\Throwable) {
-        $sidebarContactCount = 0;
+    if ($isAdmin) {
+        try {
+            $sidebarContactCount = \App\Models\contact::count();
+        } catch (\Throwable) {
+            $sidebarContactCount = 0;
+        }
     }
 @endphp
 
@@ -19,7 +22,7 @@
     <flux:sidebar sticky collapsible="mobile"
         class="border-e border-zinc-200 bg-white dark:border-white/10 dark:bg-zinc-950">
         <flux:sidebar.header class="border-b border-zinc-200/80 pb-4 dark:border-white/10">
-            <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+            <x-app-logo :sidebar="true" href="{{ $isAdmin ? route('dashboard') : route('profile.edit') }}" wire:navigate />
             <flux:sidebar.collapse class="lg:hidden" />
         </flux:sidebar.header>
 
@@ -37,20 +40,27 @@
 
         <flux:sidebar.nav>
             <flux:sidebar.group :heading="__('Menu')" class="grid">
-                <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
-                    wire:navigate>
-                    {{ __('Dashboard') }}
-                </flux:sidebar.item>
+                @if ($isAdmin)
+                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
+                        wire:navigate>
+                        {{ __('Dashboard') }}
+                    </flux:sidebar.item>
 
-                <flux:sidebar.item icon="inbox" :href="route('contacts.index')" :current="request()->routeIs('contacts.*')"
-                    wire:navigate>
-                    <span class="flex w-full items-center justify-between gap-3">
-                        <span>{{ __('Contact') }}</span>
-                        <span class="rounded-full bg-cyan-500/15 px-2 py-0.5 text-xs font-black text-cyan-700 dark:bg-cyan-300/15 dark:text-cyan-300">
-                            {{ $sidebarContactCount }}
+                    <flux:sidebar.item icon="inbox" :href="route('contacts.index')" :current="request()->routeIs('contacts.*')"
+                        wire:navigate>
+                        <span class="flex w-full items-center justify-between gap-3">
+                            <span>{{ __('Contact') }}</span>
+                            <span class="rounded-full bg-cyan-500/15 px-2 py-0.5 text-xs font-black text-cyan-700 dark:bg-cyan-300/15 dark:text-cyan-300">
+                                {{ $sidebarContactCount }}
+                            </span>
                         </span>
-                    </span>
-                </flux:sidebar.item>
+                    </flux:sidebar.item>
+
+                    <flux:sidebar.item icon="tag" :href="route('pricing.index')" :current="request()->routeIs('pricing.*')"
+                        wire:navigate>
+                        {{ __('Paket Harga') }}
+                    </flux:sidebar.item>
+                @endif
 
                 <flux:sidebar.item icon="cog" :href="route('profile.edit')" :current="request()->routeIs('profile.edit', 'appearance.edit')"
                     wire:navigate>
@@ -117,9 +127,14 @@
                     <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                         {{ __('Settings') }}
                     </flux:menu.item>
-                    <flux:menu.item :href="route('contacts.index')" icon="inbox" wire:navigate>
-                        {{ __('Contact') }}
-                    </flux:menu.item>
+                    @if ($isAdmin)
+                        <flux:menu.item :href="route('contacts.index')" icon="inbox" wire:navigate>
+                            {{ __('Contact') }}
+                        </flux:menu.item>
+                        <flux:menu.item :href="route('pricing.index')" icon="tag" wire:navigate>
+                            {{ __('Paket Harga') }}
+                        </flux:menu.item>
+                    @endif
                 </flux:menu.radio.group>
 
                 <flux:menu.separator />

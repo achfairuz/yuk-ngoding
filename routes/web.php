@@ -1,7 +1,9 @@
 <?php
 
 use App\Livewire\Contacts\Index as ContactInbox;
+use App\Livewire\Pricing\Index as PricingPackages;
 use App\Models\contact as Contact;
+use App\Support\WhatsApp;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
@@ -18,17 +20,17 @@ Route::get('language/{locale}', function (string $locale) {
 
 Route::post('contacts', function (Request $request) {
     $adminEmails = ['yukngodinginaja@gmail.com'];
-    $adminPhones = ['6287784213202'];
+    $adminPhones = [WhatsApp::number()];
 
     $normalizePhone = function (string $value): string {
         $phone = preg_replace('/\D+/', '', $value);
 
         if (str_starts_with($phone, '0')) {
-            return '62' . substr($phone, 1);
+            return '62'.substr($phone, 1);
         }
 
         if (str_starts_with($phone, '8')) {
-            return '62' . $phone;
+            return '62'.$phone;
         }
 
         return $phone;
@@ -86,6 +88,7 @@ Route::post('contacts', function (Request $request) {
 Route::middleware([
     'auth',
     ValidateSessionWithWorkOS::class,
+    'admin',
 ])->group(function () {
     Route::get('dashboard', function () {
         $latestContacts = Contact::latest()->take(5)->get();
@@ -104,7 +107,8 @@ Route::middleware([
     })->name('dashboard');
 
     Route::livewire('contacts', ContactInbox::class)->name('contacts.index');
+    Route::livewire('pricing', PricingPackages::class)->name('pricing.index');
 });
 
-require __DIR__ . '/settings.php';
-require __DIR__ . '/auth.php';
+require __DIR__.'/settings.php';
+require __DIR__.'/auth.php';

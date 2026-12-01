@@ -368,6 +368,129 @@
         margin-top: 0;
     }
 
+    .pricing-section {
+        background: color-mix(in srgb, var(--yn-surface) 88%, transparent);
+        backdrop-filter: blur(20px);
+    }
+
+    .pricing-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .pricing-tab {
+        cursor: pointer;
+        border: 1px solid var(--yn-border);
+        border-radius: 9999px;
+        background: var(--yn-surface-soft);
+        padding: 0.6rem 1.1rem;
+        color: var(--yn-muted-foreground);
+        font-size: 0.9rem;
+        font-weight: 800;
+        transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .pricing-tab:hover {
+        color: var(--yn-foreground);
+    }
+
+    .pricing-tab.is-active {
+        border-color: var(--yn-primary);
+        background: var(--yn-primary);
+        color: var(--yn-primary-foreground);
+    }
+
+    .pricing-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--yn-border);
+        border-radius: 1.4rem;
+        background: var(--yn-surface);
+        padding: 1.5rem;
+        box-shadow: 0 22px 52px var(--yn-card-shadow);
+        transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 30px 64px var(--yn-card-shadow);
+    }
+
+    .pricing-card.is-popular {
+        border-color: color-mix(in srgb, var(--yn-primary) 55%, var(--yn-border));
+        box-shadow: 0 26px 60px var(--yn-card-shadow-strong);
+    }
+
+    .pricing-badge {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border-radius: 9999px;
+        background: var(--yn-secondary);
+        padding: 0.35rem 0.75rem;
+        color: var(--yn-secondary-foreground);
+        font-size: 0.75rem;
+        font-weight: 900;
+    }
+
+    .pricing-category {
+        color: var(--yn-primary);
+        font-size: 0.8rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .pricing-card h3 {
+        margin-top: 0.4rem;
+        color: var(--yn-foreground);
+        font-size: 1.4rem;
+        font-weight: 950;
+    }
+
+    .pricing-price {
+        margin-top: 1.1rem;
+    }
+
+    .pricing-price-note {
+        display: block;
+        color: var(--yn-muted-foreground);
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .pricing-price strong {
+        display: block;
+        color: var(--yn-foreground);
+        font-size: clamp(1.6rem, 3vw, 2.1rem);
+        font-weight: 950;
+        line-height: 1.15;
+    }
+
+    .pricing-features {
+        display: grid;
+        gap: 0.6rem;
+        margin: 1.4rem 0 1.6rem;
+        color: var(--yn-muted-foreground);
+        line-height: 1.6;
+    }
+
+    .pricing-features li {
+        display: flex;
+        gap: 0.6rem;
+    }
+
+    .pricing-features i {
+        margin-top: 0.3rem;
+        color: var(--yn-primary);
+        font-size: 0.8rem;
+    }
+
     .contact-section {
         background:
             radial-gradient(circle at 18% 22%, var(--yn-glow-primary), transparent 26rem),

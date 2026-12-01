@@ -3,6 +3,7 @@
         ['href' => '#home', 'label' => __('Home')],
         ['href' => '#services', 'label' => __('Services')],
         ['href' => '#process', 'label' => __('Process')],
+        ['href' => '#pricing', 'label' => __('Pricing')],
         ['href' => '#contact', 'label' => __('Contact')],
     ];
 @endphp
